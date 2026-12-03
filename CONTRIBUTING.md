@@ -1,10 +1,12 @@
 # Contributing to WeasyprintTool
 
-Thank you for your interest in contributing to WeasyprintTool! This document provides guidelines and instructions for contributing to this project.
+Thank you for your interest in contributing to WeasyprintTool! This document provides guidelines and instructions for
+contributing to this project.
 
 ## Code of Conduct
 
-This project adheres to a Code of Conduct. By participating, you are expected to uphold this code. Please read [CODE_OF_CONDUCT.md][code-of-conduct-url] before contributing.
+This project adheres to a Code of Conduct. By participating, you are expected to uphold this code. Please read
+[CODE_OF_CONDUCT.md][code-of-conduct-url] before contributing.
 
 ## How to Contribute
 

@@ -1,3 +1,4 @@
+---
 name: ✨ Feature Request
 description: Suggest a new feature or enhancement for WeasyprintTool
 title: "[Feature]: "
@@ -7,7 +8,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time to suggest a new feature!
-  
+
   - type: textarea
     id: problem
     attributes:
@@ -16,7 +17,7 @@ body:
       placeholder: I'm always frustrated when...
     validations:
       required: true
-  
+
   - type: textarea
     id: solution
     attributes:
@@ -25,7 +26,7 @@ body:
       placeholder: I would like to...
     validations:
       required: true
-  
+
   - type: textarea
     id: alternatives
     attributes:
@@ -34,7 +35,7 @@ body:
       placeholder: Alternative approaches...
     validations:
       required: false
-  
+
   - type: textarea
     id: additional
     attributes:

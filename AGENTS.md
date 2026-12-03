@@ -4,7 +4,8 @@ This document contains instructions for AI agents working on the WeasyprintTool 
 
 ## Overview
 
-WeasyprintTool is a repackaging of [Weasyprint][weasyprint-url] as a [.NET tool][dotnet-tools-url]. The project uses GitHub Actions for building and releasing the NuGet package.
+WeasyprintTool is a repackaging of [Weasyprint][weasyprint-url] as a [.NET tool][dotnet-tools-url]. The project uses
+GitHub Actions for building and releasing the NuGet package.
 
 ## Project Structure
 
@@ -141,7 +142,8 @@ words:
 
 ### Updating Weasyprint Version
 
-Edit `.github/workflows/build-on-push.yaml` and `.github/workflows/release.yaml` to update the `weasyprint` version input.
+Edit `.github/workflows/build-on-push.yaml` and `.github/workflows/release.yaml` to update the `weasyprint` version
+input.
 
 ### Adding Issue Templates
 
