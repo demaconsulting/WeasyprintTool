@@ -1,9 +1,9 @@
+---
 # This workflow annotates the SBOM for the DemaConsulting.WeasyprintTool with
 # build tools, and generates a summary markdown.
 
 
 # Workflow Parameters
----
 parameters:
   spdx: pack/_manifest/spdx_2.2/manifest.spdx.json
   md: pack/_manifest/spdx_2.2/sbom_summary.md
