@@ -4,12 +4,13 @@
 
 We provide security updates for the following versions of WeasyprintTool:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| Latest  | :white_check_mark: |
-| < Latest| :x:                |
+| Version | Supported |
+| --- | --- |
+| Latest | :white_check_mark: |
+| < Latest | :x: |
 
-We recommend always using the latest version of WeasyprintTool to ensure you have the most recent security patches and improvements.
+We recommend always using the latest version of WeasyprintTool to ensure you have the most recent security patches and
+improvements.
 
 ## Reporting a Vulnerability
 
@@ -36,7 +37,8 @@ When a security vulnerability is reported:
 
 ## Dependencies
 
-WeasyprintTool wraps the [Weasyprint][weasyprint-url] document factory. Security vulnerabilities in Weasyprint should be reported to the Weasyprint project directly:
+WeasyprintTool wraps the [Weasyprint][weasyprint-url] document factory. Security vulnerabilities in Weasyprint should be
+reported to the Weasyprint project directly:
 
 - [Weasyprint Security Information][weasyprint-security-url]
 

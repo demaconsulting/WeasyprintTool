@@ -1,10 +1,12 @@
 # Contributing to WeasyprintTool
 
-Thank you for your interest in contributing to WeasyprintTool! This document provides guidelines and instructions for contributing to this project.
+Thank you for your interest in contributing to WeasyprintTool! This document provides guidelines and instructions for
+contributing to this project.
 
 ## Code of Conduct
 
-This project adheres to a Code of Conduct. By participating, you are expected to uphold this code. Please read [CODE_OF_CONDUCT.md][code-of-conduct-url] before contributing.
+This project adheres to a Code of Conduct. By participating, you are expected to uphold this code. Please read
+[CODE_OF_CONDUCT.md][code-of-conduct-url] before contributing.
 
 ## How to Contribute
 
@@ -47,6 +49,7 @@ We welcome feature suggestions! To suggest a feature:
 
 - `/pack/` - NuGet package configuration and build files
 - `/.github/` - GitHub Actions workflows and templates
+- `lint.ps1`, `fix.ps1`, `/scripts/` - Lint and auto-fix scripts
 - `README.md` - Project documentation (distributed in NuGet package)
 
 ### Coding Standards
@@ -79,16 +82,19 @@ This makes links easier to maintain and read.
 
 ### Quality Checks
 
+The linters are .NET tools pinned in `.config/dotnet-tools.json`, so only the .NET SDK and PowerShell 7 are needed.
 Before submitting a pull request:
 
-1. **Spelling**: Run `npx cspell "**/*.md"` to check spelling
-2. **Markdown Linting**: Run `npx markdownlint-cli "**/*.md"` to check formatting
-3. **Build**: Ensure the project builds successfully
-4. **Testing**: Test your changes thoroughly
+1. **Restore tools**: Run `dotnet tool restore`
+2. **Auto-fix**: Run `pwsh ./fix.ps1 -Changed` to apply the Markdown and YAML formatting fixes
+3. **Lint**: Run `pwsh ./lint.ps1 -All` to check YAML (YamlLint), spelling (TextLint), and Markdown (LintMark)
+4. **Build**: Ensure the project builds successfully
+5. **Testing**: Test your changes thoroughly
 
-The CI pipeline will automatically run these checks on your pull request, including:
+Run `pwsh ./lint.ps1 -Help` or `pwsh ./fix.ps1 -Help` for the other scopes. The CI pipeline runs these checks on your
+pull request, including:
 
-- Quality checks (spelling and markdown linting)
+- Quality checks (`pwsh ./lint.ps1 -All`: YAML, spelling, and Markdown linting)
 - Build verification
 - Package testing on Windows with .NET 8, 9, and 10
 

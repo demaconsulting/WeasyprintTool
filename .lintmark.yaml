@@ -1,0 +1,26 @@
+---
+# Markdown Linting and Formatting Configuration (LintMark)
+#
+# PURPOSE:
+# - Checks and formats all Markdown files with 'dotnet lintmark' (lint.ps1) and
+#   'dotnet lintmark --fix' (fix.ps1)
+#
+# DO NOT MODIFY: These settings represent coding standards. If files fail linting,
+# fix the files rather than relaxing the rules.
+
+# The configured list replaces LintMark's built-in default ignores.
+ignore:
+  - '**/.git/**'
+  - '**/node_modules/**'
+  - '**/.venv/**'
+  - '**/thirdparty/**'
+  - '**/third-party/**'
+  - '**/3rd-party/**'
+  - '**/generated/**'
+  - '**/AGENT_REPORT_*.md'
+  - '**/.agent-logs/**'
+  # Build output: downloaded DotnetToolWrapper and WeasyPrint binaries, and the SBOM summary
+  - '**/DotnetToolWrapper/**'
+  - '**/weasyprint-windows/**'
+  - 'pack/win-x64/**'
+  - 'pack/_manifest/**'

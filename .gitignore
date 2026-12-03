@@ -1,6 +1,3 @@
-# Node modules (for quality checks)
-node_modules/
-
 # Build artifacts
 *.nupkg
 DotnetToolWrapper/

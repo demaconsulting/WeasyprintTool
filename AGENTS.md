@@ -4,7 +4,8 @@ This document contains instructions for AI agents working on the WeasyprintTool 
 
 ## Overview
 
-WeasyprintTool is a repackaging of [Weasyprint][weasyprint-url] as a [.NET tool][dotnet-tools-url]. The project uses GitHub Actions for building and releasing the NuGet package.
+WeasyprintTool is a repackaging of [Weasyprint][weasyprint-url] as a [.NET tool][dotnet-tools-url]. The project uses
+GitHub Actions for building and releasing the NuGet package.
 
 ## Project Structure
 
@@ -16,9 +17,13 @@ WeasyprintTool is a repackaging of [Weasyprint][weasyprint-url] as a [.NET tool]
 - `/.github/` - GitHub Actions workflows and templates
   - `/workflows/` - CI/CD workflows
   - `/ISSUE_TEMPLATE/` - Issue templates for bugs and features
+- `lint.ps1` / `fix.ps1` - Lint and auto-fix scripts (a scope such as `-All` or `-Changed` is required)
+- `/scripts/ProjectScripts.psm1` - Shared script module (copied verbatim from the template; never edit)
 - Configuration files:
-  - `.cspell.json` - Spelling check configuration
-  - `.markdownlint.json` - Markdown linting configuration
+  - `.config/dotnet-tools.json` - Pinned .NET tools (linters, SBOM tools)
+  - `.textlint.yaml` - Spelling check configuration (TextLint)
+  - `.lintmark.yaml` - Markdown linting configuration (LintMark)
+  - `.yamllint.yaml` - YAML linting configuration (YamlLint)
   - `.gitignore` - Git ignore patterns
 
 ## Important Rules
@@ -50,17 +55,16 @@ Benefits:
 
 ### Quality Checks
 
-Before completing any task, always run these quality checks:
+Before completing any task, always run these quality checks (the linters are .NET tools restored by
+`dotnet tool restore`; no Node or Python is needed):
 
-1. **Spelling**: `npx cspell "**/*.md"`
-   - Checks spelling in all Markdown files
-   - Add project-specific words to `.cspell.json` if needed
-   - Never commit files with spelling errors
+1. **Auto-fix**: `pwsh ./fix.ps1 -Changed`
+   - Applies the Markdown (LintMark) and YAML (YamlLint) formatting fixes
 
-2. **Markdown Linting**: `npx markdownlint-cli "**/*.md"`
-   - Checks Markdown formatting
-   - Ensures consistent style
-   - Fix all warnings before committing
+2. **Lint**: `pwsh ./lint.ps1 -All`
+   - YAML linting (YamlLint), spelling (TextLint), and Markdown linting (LintMark)
+   - Add genuine technical terms to the `words` list in `.textlint.yaml` if needed
+   - Fix all findings before committing; use `-Changed` or `-Check <names>` while iterating
 
 3. **Build Verification**: Check that workflows pass
    - Quality Checks job should pass
@@ -71,8 +75,8 @@ Before completing any task, always run these quality checks:
 
 When making changes:
 
-1. Run spelling check: `npx cspell "**/*.md"`
-2. Run markdown lint: `npx markdownlint-cli "**/*.md"`
+1. Run the auto-fixers: `pwsh ./fix.ps1 -Changed`
+2. Run the linters: `pwsh ./lint.ps1 -All`
 3. Fix any issues found
 4. Verify changes work as expected
 5. Commit only after all checks pass
@@ -82,7 +86,7 @@ When making changes:
 The project uses GitHub Actions workflows:
 
 1. **build-on-push.yaml** - Triggers on every push
-   - Runs quality checks (spelling, markdown linting)
+   - Runs quality checks (`pwsh ./lint.ps1 -All`: YAML, spelling, and Markdown linting)
    - Calls build.yaml workflow
 2. **build.yaml** - Reusable build workflow
    - Downloads DotnetToolWrapper
@@ -120,8 +124,7 @@ Dependabot is configured to automatically:
 When updating documentation:
 
 - Use Markdown reference links
-- Check spelling with cspell
-- Lint with markdownlint
+- Check spelling with TextLint and lint with LintMark (`pwsh ./lint.ps1 -Check textlint,lintmark`)
 - Ensure README.md uses absolute URLs only
 - Keep documentation concise and clear
 
@@ -129,19 +132,18 @@ When updating documentation:
 
 ### Adding a Word to Spell Check
 
-Edit `.cspell.json` and add to the `words` array:
+Edit `.textlint.yaml` and add the term to the `words` list. Add only genuine technical terms and names; fix
+misspellings in the source instead:
 
-```json
-{
-  "words": [
-    "newword"
-  ]
-}
+```yaml
+words:
+  - onedir
 ```
 
 ### Updating Weasyprint Version
 
-Edit `.github/workflows/build-on-push.yaml` and `.github/workflows/release.yaml` to update the `weasyprint` version input.
+Edit `.github/workflows/build-on-push.yaml` and `.github/workflows/release.yaml` to update the `weasyprint` version
+input.
 
 ### Adding Issue Templates
 
@@ -151,12 +153,13 @@ Add new templates to `.github/ISSUE_TEMPLATE/` following the existing format.
 
 All changes must:
 
-1. Pass spelling checks (`cspell`)
-2. Pass markdown linting (`markdownlint`)
-3. Follow documentation standards
-4. Use absolute URLs in README.md
-5. Use reference-style links in Markdown
-6. Include appropriate tests/validation
+1. Pass YAML linting (YamlLint)
+2. Pass spelling checks (TextLint)
+3. Pass Markdown linting (LintMark)
+4. Follow documentation standards
+5. Use absolute URLs in README.md
+6. Use reference-style links in Markdown
+7. Include appropriate tests/validation
 
 ## Resources
 
